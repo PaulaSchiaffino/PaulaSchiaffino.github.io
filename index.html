@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paula Schiaffino — People & Talent Partner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f1117;
+      --surface:   #181c27;
+      --border:    #252c3f;
+      --accent:    #4f8ef7;
+      --accent2:   #a78bfa;
+      --text:      #e2e8f0;
+      --muted:     #8892a4;
+      --tag-bg:    #1e2538;
+      --tag-text:  #93c5fd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── GRID ── */
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .headline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .contact-row a, .contact-row span {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+    }
+
+    .contact-row a:hover { color: var(--accent); }
+
+    .contact-row .dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--border);
+      display: inline-block;
+    }
+
+    /* ── SECTIONS ── */
+    section { margin-bottom: 56px; }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      color: var(--text);
+      font-size: 1rem;
+      max-width: 680px;
+      line-height: 1.8;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      position: relative;
+      transition: border-color .2s;
+    }
+
+    .exp-item:hover { border-color: var(--accent); }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .exp-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: .875rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .exp-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #2a3550;
+    }
+
+    /* ── SKILLS GRID ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: border-color .2s;
+    }
+
+    .skill-card:hover { border-color: var(--accent2); }
+
+    .skill-card-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent2);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .skill-list {
+      list-style: none;
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .edu-degree { font-weight: 600; font-size: .95rem; }
+    .edu-institution { font-size: .85rem; color: var(--muted); margin-top: 2px; }
+    .edu-year {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      header { padding: 40px 0 32px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="eyebrow">People &amp; Talent · HR · Recruiting</div>
+    <h1>Paula <span>Schiaffino</span></h1>
+    <p class="headline">People &amp; Talent Partner con foco en recruiting técnico, HR generalista y desarrollo organizacional en entornos de tecnología y salud digital.</p>
+    <div class="contact-row">
+      <a href="mailto:Pauladsch@gmail.com">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        Pauladsch@gmail.com
+      </a>
+      <span class="dot"></span>
+      <a href="https://www.linkedin.com/in/paula-schiaffino" target="_blank" rel="noopener">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/paula-schiaffino
+      </a>
+      <span class="dot"></span>
+      <span>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        Argentina
+      </span>
+    </div>
+  </header>
+
+  <!-- SOBRE MÍ -->
+  <section>
+    <div class="section-label">Sobre mí</div>
+    <p class="about-text">
+      Licenciada en Relaciones del Trabajo (UBA) con más de 8 años de experiencia en People &amp; Talent. Me especializo en recruiting de perfiles técnicos (desarrolladores, ingenieros de software) y en trabajo generalista de RRHH en empresas de tecnología y salud digital. Combino una mirada estratégica de negocio con herramientas actuales de IA aplicada a HR, automatización de procesos y desarrollo de personas. Trabajo en español, inglés e intermediario en portugués para posiciones en Brasil.
+    </p>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section>
+    <div class="section-label">Experiencia</div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">People &amp; Talent Partner</span>
+        <span class="exp-period">2022 — Presente</span>
+      </div>
+      <div class="exp-company">Yappa Dev / Intuit Salud · Concordia, Argentina</div>
+      <p class="exp-desc">
+        HR Generalista y HRBP para dos organizaciones vinculadas en el ecosistema tech-salud. Recruiting end-to-end de perfiles técnicos (developers, QA, product), coordinación de programas de formación interna, diseño de herramientas de desarrollo organizacional (career maps, onboarding, evaluación de desempeño) y análisis de datos de RRHH. Implementación de procesos con IA aplicada a recruiting y HR operations.
+      </p>
+      <div class="tags">
+        <span class="tag">Recruiting técnico</span>
+        <span class="tag">HRBP</span>
+        <span class="tag">Formación</span>
+        <span class="tag">HR Analytics</span>
+        <span class="tag">IA en RRHH</span>
+        <span class="tag">Odoo</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Freelance Recruiter</span>
+        <span class="exp-period">2021 — Presente</span>
+      </div>
+      <div class="exp-company">Proyectos independientes · Argentina &amp; Brasil</div>
+      <p class="exp-desc">
+        Búsquedas de perfiles técnicos y semi-técnicos para empresas de tecnología en Argentina y São Paulo. Gestión completa del proceso: sourcing, entrevistas, informes ejecutivos y presentación de candidatos. Experiencia en posiciones con requisito de inglés y portugués.
+      </p>
+      <div class="tags">
+        <span class="tag">Tech recruiting</span>
+        <span class="tag">Sourcing</span>
+        <span class="tag">Airtable</span>
+        <span class="tag">Inglés</span>
+        <span class="tag">Português</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Responsable de RRHH</span>
+        <span class="exp-period">2019 — 2022</span>
+      </div>
+      <div class="exp-company">Municipalidad de Basavilbaso · Entre Ríos, Argentina</div>
+      <p class="exp-desc">
+        Gestión integral de recursos humanos del sector público. Administración de personal, liquidación de haberes, relaciones laborales y desarrollo de procesos de selección.
+      </p>
+      <div class="tags">
+        <span class="tag">RRHH generalista</span>
+        <span class="tag">Sector público</span>
+        <span class="tag">Relaciones laborales</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">HR / Recruiting</span>
+        <span class="exp-period">2017 — 2019</span>
+      </div>
+      <div class="exp-company">Accenture · Buenos Aires, Argentina</div>
+      <p class="exp-desc">
+        Procesos de selección masivos y especializados. Coordinación con áreas de negocio, evaluación de candidatos y onboarding en entorno corporativo de gran escala.
+      </p>
+      <div class="tags">
+        <span class="tag">Selección masiva</span>
+        <span class="tag">Onboarding</span>
+        <span class="tag">Corporativo</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-label">Competencias</div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-card-title">Recruiting</div>
+        <ul class="skill-list">
+          <li>Perfiles técnicos (dev)</li>
+          <li>Sourcing activo</li>
+          <li>Entrevistas por competencias</li>
+          <li>Informes ejecutivos</li>
+          <li>LinkedIn Recruiter</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">HR Generalista</div>
+        <ul class="skill-list">
+          <li>HRBP</li>
+          <li>Onboarding</li>
+          <li>Career maps</li>
+          <li>Evaluación de desempeño</li>
+          <li>Formación interna</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">Herramientas</div>
+        <ul class="skill-list">
+          <li>Airtable + Make</li>
+          <li>Odoo eLearning</li>
+          <li>Google Workspace</li>
+          <li>Excel / Dashboards</li>
+          <li>Notion</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">IA &amp; Tech</div>
+        <ul class="skill-list">
+          <li>IA aplicada a HR</li>
+          <li>Automatización de procesos</li>
+          <li>HTML básico</li>
+          <li>Análisis de datos</li>
+          <li>Prompt engineering</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">Idiomas</div>
+        <ul class="skill-list">
+          <li>Español — nativo</li>
+          <li>Inglés — intermedio</li>
+          <li>Portugués — básico</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCACIÓN -->
+  <section>
+    <div class="section-label">Educación</div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">Lic. en Relaciones del Trabajo</div>
+        <div class="edu-institution">Universidad de Buenos Aires (UBA)</div>
+      </div>
+      <span class="edu-year">2012 — 2017</span>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Paula Schiaffino · Argentina · <a href="mailto:Pauladsch@gmail.com" style="color:var(--accent);text-decoration:none;">Pauladsch@gmail.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
